@@ -1,22 +1,35 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import './HomePage.css'
 import { Header } from '../components/Header.jsx'
-import { products } from '../../starting-code/data/products.js'
-
-// export const products = [
-//   {
-//     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-//     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-//     name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-//     rating: {
-//       stars: 4.5,
-//       count: 87
-//     },
-//     priceCents: 1090,
-//     keywords: ["socks", "sports", "apparel"]
-//   },
+import { useState } from 'react'
+import axios from 'axios'
 
 export function HomePage() {
+	const [products, setProducts] = useState([])
+
+	useEffect(() => {
+		// fetchData()
+		axios
+			.get('http://localhost:3000/api/products')
+			.then(response => {
+				setProducts(response.data)
+			})
+			.catch(e => console.error(e.message))
+	}, [])
+
+	// async function fetchData() {
+	// 	try {
+	// 		const response = await fetch('http://localhost:3000/api/products')
+	// 		if (!response.ok) {
+	// 			throw new Error(`Response status: ${response.status}`)
+	// 		}
+	// 		const data = await response.json()
+	// 		setProducts(data)
+	// 	} catch (e) {
+	// 		console.error(e.message)
+	// 	}
+	// }
+
 	return (
 		<>
 			<Header />
