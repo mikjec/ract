@@ -6,15 +6,21 @@ import axios from 'axios'
 
 export function HomePage() {
 	const [products, setProducts] = useState([])
+	const [cart, setCart] = useState([])
 
 	useEffect(() => {
 		// fetchData()
 		axios
-			.get('http://localhost:3000/api/products')
+			.get('/api/products')
 			.then(response => {
 				setProducts(response.data)
 			})
 			.catch(e => console.error(e.message))
+
+		axios.get('/api/cart-items').then(response => {
+			setCart(response.data)
+			console.log(response.data)
+		})
 	}, [])
 
 	// async function fetchData() {
@@ -32,7 +38,7 @@ export function HomePage() {
 
 	return (
 		<>
-			<Header />
+			<Header cart={cart} />
 			<div className='home-page'>
 				<div className='products-grid'>
 					{products.map(product => {
