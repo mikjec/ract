@@ -4,9 +4,8 @@ import { Header } from '../components/Header.jsx'
 import { useState } from 'react'
 import axios from 'axios'
 
-export function HomePage() {
+export function HomePage({ cart }) {
 	const [products, setProducts] = useState([])
-	const [cart, setCart] = useState([])
 
 	useEffect(() => {
 		// fetchData()
@@ -16,11 +15,6 @@ export function HomePage() {
 				setProducts(response.data)
 			})
 			.catch(e => console.error(e.message))
-
-		axios.get('/api/cart-items').then(response => {
-			setCart(response.data)
-			console.log(response.data)
-		})
 	}, [])
 
 	// async function fetchData() {
