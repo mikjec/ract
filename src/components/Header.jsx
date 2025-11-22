@@ -3,10 +3,8 @@ import './Header.css'
 import { NavLink } from 'react-router'
 
 export function Header({ cart }) {
-	let totalQuantity = 0
-	cart.forEach(item => {
-		totalQuantity += item.quantity
-	})
+	const totalQuantity = (cart || []).reduce((sum, item) => sum + Number(item?.quantity || 0), 0)
+	console.log(totalQuantity)
 
 	return (
 		<div className='header'>

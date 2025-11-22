@@ -3,10 +3,10 @@ import './OrdersPage.css'
 import { Header } from '../components/Header.jsx'
 import { Link } from 'react-router'
 
-export function OrdersPage() {
+export function OrdersPage({ cart }) {
 	return (
 		<>
-			<Header />
+			<Header cart={cart} />
 
 			<div className='orders-page'>
 				<div className='page-title'>Your Orders</div>
