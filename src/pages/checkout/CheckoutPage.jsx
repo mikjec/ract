@@ -11,23 +11,20 @@ export function CheckoutPage({ cart }) {
 	const [paymentSummary, setPaymentSummary] = useState('')
 
 	useEffect(() => {
-		axios
-			.get('/api/delivery-options?expand=estimatedDeliveryTime')
-			.then(response => {
-				setDeliveryOptions(response.data)
-			})
-			.catch(e => {
+		const fetchCheckoutData = async () => {
+			try {
+				const [deliveryResponse, paymentResponse] = await Promise.all([
+					axios.get('/api/delivery-options'),
+					axios.get('/api/payment-summary'),
+				])
+				setDeliveryOptions(deliveryResponse.data)
+				setPaymentSummary(paymentResponse.data)
+			} catch (e) {
 				console.error(e.message)
-			})
+			}
+		}
 
-		axios
-			.get('/api/payment-summary')
-			.then(response => {
-				setPaymentSummary(response.data)
-			})
-			.catch(e => {
-				console.error(e.message)
-			})
+		fetchCheckoutData()
 	}, [])
 
 	return (

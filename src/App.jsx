@@ -12,14 +12,13 @@ function App() {
 	const [cart, setCart] = useState([])
 
 	useEffect(() => {
-		axios
-			.get('/api/cart-items?expand=product')
-			.then(response => {
+		const fetchCart = async () => {
+			try {
+				const response = await axios.get('/api/cart')
 				setCart(response.data)
-			})
-			.catch(e => {
+			} catch (e) {
 				console.error(e.message)
-			})
+			}
 	}, [])
 	return (
 		<>

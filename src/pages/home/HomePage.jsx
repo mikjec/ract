@@ -9,13 +9,16 @@ export function HomePage({ cart }) {
 	const [products, setProducts] = useState([])
 
 	useEffect(() => {
-		// fetchData()
-		axios
-			.get('/api/products')
-			.then(response => {
+		const getHomeData = async () => {
+			try {
+				const response = await axios.get('/api/products')
 				setProducts(response.data)
-			})
-			.catch(e => console.error(e.message))
+			} catch (e) {
+				console.error(e.message)
+			}
+		}
+
+		getHomeData()
 	}, [])
 
 	// async function fetchData() {
