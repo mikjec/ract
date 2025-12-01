@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { use } from 'react'
 import './CheckoutPage.css'
 import { Header } from '../../components/Header.jsx'
 import { PaymentSummary } from './PaymentSummary.jsx'
@@ -6,19 +6,15 @@ import { useEffect, useState } from 'react'
 import { OrderSummary } from './OrderSummary.jsx'
 import axios from 'axios'
 
-export function CheckoutPage({ cart }) {
+export function CheckoutPage({ cart, loadCart }) {
 	const [deliveryOptions, setDeliveryOptions] = useState([])
 	const [paymentSummary, setPaymentSummary] = useState('')
 
 	useEffect(() => {
 		const fetchCheckoutData = async () => {
 			try {
-				const [deliveryResponse, paymentResponse] = await Promise.all([
-					axios.get('/api/delivery-options'),
-					axios.get('/api/payment-summary'),
-				])
+				const deliveryResponse = await axios.get('/api/delivery-options')
 				setDeliveryOptions(deliveryResponse.data)
-				setPaymentSummary(paymentResponse.data)
 			} catch (e) {
 				console.error(e.message)
 			}
@@ -26,6 +22,19 @@ export function CheckoutPage({ cart }) {
 
 		fetchCheckoutData()
 	}, [])
+
+	useEffect(() => {
+		const fetchPaymentSummary = async () => {
+			try {
+				const paymentResponse = await axios.get('/api/payment-summary')
+				setPaymentSummary(paymentResponse.data)
+			} catch (e) {
+				console.error(e.message)
+			}
+		}
+
+		fetchPaymentSummary()
+	}, [cart])
 
 	return (
 		<>
@@ -38,6 +47,7 @@ export function CheckoutPage({ cart }) {
 					<OrderSummary
 						cart={cart}
 						deliveryOptions={deliveryOptions}
+						loadCart={loadCart}
 					/>
 
 					<PaymentSummary paymentSummary={paymentSummary} />

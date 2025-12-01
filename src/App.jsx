@@ -11,14 +11,17 @@ import './App.css'
 function App() {
 	const [cart, setCart] = useState([])
 
+	const fetchCart = async () => {
+		try {
+			const response = await axios.get('/api/cart-items?expand=product')
+			setCart(response.data)
+		} catch (e) {
+			console.error(e.message)
+		}
+	}
+
 	useEffect(() => {
-		const fetchCart = async () => {
-			try {
-				const response = await axios.get('/api/cart')
-				setCart(response.data)
-			} catch (e) {
-				console.error(e.message)
-			}
+		fetchCart()
 	}, [])
 	return (
 		<>
@@ -27,11 +30,21 @@ function App() {
 				<Route
 					// path='/'
 					index
-					element={<HomePage cart={cart} />}
+					element={
+						<HomePage
+							cart={cart}
+							loadCart={fetchCart}
+						/>
+					}
 				/>
 				<Route
 					path='checkout'
-					element={<CheckoutPage cart={cart} />}
+					element={
+						<CheckoutPage
+							loadCart={fetchCart}
+							cart={cart}
+						/>
+					}
 				/>
 				<Route
 					path='orders'
